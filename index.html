@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能电网需求响应管理系统 - 管理员端</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: #0b1021;
+            color: #e2e8f0;
+            overflow: hidden;
+        }
+        .dashboard {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 230px 1fr;
+        }
+        .sidebar {
+            background: #111827;
+            border-right: 1px solid #334155;
+            padding: 18px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .brand {
+            padding: 10px 8px 16px;
+            border-bottom: 1px solid #334155;
+        }
+        .brand h1 {
+            font-size: 18px;
+            color: #38bdf8;
+            line-height: 1.35;
+        }
+        .brand span {
+            display: block;
+            margin-top: 6px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+        .nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .nav button {
+            height: 40px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: transparent;
+            color: #cbd5e1;
+            text-align: left;
+            padding: 0 12px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .nav button.active,
+        .nav button:hover {
+            background: #0f172a;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        .main {
+            min-width: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .topbar {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px;
+            border-bottom: 1px solid #334155;
+            background: #0f172a;
+        }
+        .topbar-title {
+            font-size: 20px;
+            color: #f8fafc;
+            font-weight: 600;
+        }
+        .topbar-meta {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .logout {
+            padding: 7px 14px;
+            border: 0;
+            border-radius: 7px;
+            background: #dc2626;
+            color: #fff;
+            cursor: pointer;
+        }
+        .content {
+            padding: 18px;
+            overflow: auto;
+        }
+        .module {
+            display: none;
+        }
+        .module.active {
+            display: block;
+        }
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 14px;
+            color: #f8fafc;
+        }
+        .grid {
+            display: grid;
+            gap: 14px;
+        }
+        .grid.metrics {
+            grid-template-columns: repeat(5, minmax(150px, 1fr));
+        }
+        .grid.two {
+            grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.85fr);
+        }
+        .grid.three {
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+        }
+        .panel {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 16px;
+            min-width: 0;
+        }
+        .panel h2 {
+            font-size: 15px;
+            color: #93c5fd;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+        .metric-card {
+            min-height: 104px;
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 14px;
+        }
+        .metric-card .label {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .metric-card .value {
+            margin-top: 10px;
+            color: #38bdf8;
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        .metric-card .sub {
+            margin-top: 6px;
+            color: #64748b;
+            font-size: 12px;
+        }
+        .chart {
+            height: 330px;
+            width: 100%;
+        }
+        .chart.tall {
+            height: 420px;
+        }
+        .rank-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .rank-item {
+            display: grid;
+            grid-template-columns: 34px 1fr;
+            gap: 10px;
+            align-items: center;
+            background: #111827;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 11px;
+        }
+        .rank-no {
+            width: 28px;
+            height: 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #2563eb;
+            color: #fff;
+            font-weight: 700;
+        }
+        .rank-name {
+            font-size: 15px;
+            color: #f8fafc;
+        }
+        .rank-meta {
+            margin-top: 4px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .table th,
+        .table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #334155;
+            text-align: left;
+        }
+        .table th {
+            color: #93c5fd;
+            font-weight: 600;
+        }
+        .date-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+            font-size: 13px;
+        }
+        input[type="date"] {
+            height: 34px;
+            border: 1px solid #334155;
+            border-radius: 7px;
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 0 10px;
+        }
+        .primary-btn {
+            height: 34px;
+            padding: 0 12px;
+            border: 0;
+            border-radius: 7px;
+            background: #2563eb;
+            color: #fff;
+            cursor: pointer;
+        }
+        .muted {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        @media (max-width: 1100px) {
+            body { overflow: auto; }
+            .dashboard { height: auto; grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .nav { display: grid; grid-template-columns: repeat(2, 1fr); }
+            .main { height: auto; }
+            .grid.metrics,
+            .grid.two,
+            .grid.three { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard" id="dashboard" style="display:none;">
+    <aside class="sidebar">
+        <div class="brand">
+            <h1>管理员端</h1>
+            <span>UK-DALE 负荷分析与需求响应</span>
+        </div>
+        <nav class="nav">
+            <button class="active" data-module="overview">数据概览</button>
+            <button data-module="userLoad">用户负荷分析</button>
+            <button data-module="forecast">用电预测分析</button>
+            <button data-module="demand">需求响应管理</button>
+            <button data-module="effect">响应效果评估</button>
+            <button data-module="stats">数据统计</button>
+        </nav>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div class="topbar-title" id="moduleTitle">数据概览</div>
+            <div class="topbar-meta">
+                <span id="currentTime">--</span>
+                <button class="logout" onclick="logout()">退出</button>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="module active" id="module-overview">
+                <div class="section-title">数据概览</div>
+                <div class="grid metrics">
+                    <div class="metric-card">
+                        <div class="label">数据集</div>
+                        <div class="value" id="datasetName">UK-DALE</div>
+                        <div class="sub">家庭真实用电数据</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">采集时间</div>
+                        <div class="value" id="collectionTime">2012-2015</div>
+                        <div class="sub" id="timeRange">--</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">用户数量</div>
+                        <div class="value" id="userCount">5户</div>
+                        <div class="sub">building1-building5</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">智能电表</div>
+                        <div class="value" id="meterCount">111个</div>
+                        <div class="sub">HDF5 meter 数据集</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">数据点</div>
+                        <div class="value" id="dataPoints">--万条</div>
+                        <div class="sub">原始采样记录</div>
+                    </div>
+                </div>
+
+                <div class="grid two" style="margin-top:14px;">
+                    <div class="panel">
+                        <h2>用户整体情况：不同用户平均用电量</h2>
+                        <div id="avgPowerChart" class="chart"></div>
+                    </div>
+                    <div class="panel">
+                        <h2>峰值负荷 TOP 用户</h2>
+                        <div class="rank-list" id="peakRankList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module" id="module-userLoad">
+                <div class="section-title">用户负荷分析</div>
+                <div class="panel">
+                    <h2>5户 meter1 负荷曲线</h2>
+                    <div class="date-row">
+                        <span>日期：</span>
+                        <input type="date" id="buildingLoadDate" value="2013-04-01">
+                        <button class="primary-btn" onclick="loadBuildingCompare()">统计当天负荷</button>
+                        <span class="muted" id="buildingLoadTip"></span>
+                    </div>
+                    <div id="loadChart" class="chart tall"></div>
+                </div>
+            </section>
+
+            <section class="module" id="module-forecast">
+                <div class="section-title">用电预测分析</div>
+                <div class="grid three">
+                    <div class="metric-card">
+                        <div class="label">线性回归 MAE / RMSE</div>
+                        <div class="value"><span id="lrMae">--</span> / <span id="lrRmse">--</span></div>
+                        <div class="sub">单位：kW</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">移动平均 MAE / RMSE</div>
+                        <div class="value"><span id="maMae">--</span> / <span id="maRmse">--</span></div>
+                        <div class="sub">单位：kW</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">电器特征集成 MAE / RMSE</div>
+                        <div class="value"><span id="ensMae">--</span> / <span id="ensRmse">--</span></div>
+                        <div class="sub">单位：kW</div>
+                    </div>
+                </div>
+                <div class="panel" style="margin-top:14px;">
+                    <h2>预测说明</h2>
+                    <p class="muted">当前模型基于 15 分钟平均负荷序列。线性回归和移动平均用于基线预测，电器特征集成模型加入子电表负荷特征，用于更精细的总负荷预测。</p>
+                </div>
+            </section>
+
+            <section class="module" id="module-demand">
+                <div class="section-title">需求响应管理</div>
+                <div class="grid two">
+                    <div class="panel">
+                        <h2>分项负荷占比</h2>
+                        <div class="date-row">
+                            <span>日期：</span>
+                            <input type="date" id="applianceShareDate" value="2014-05-20">
+                            <button class="primary-btn" onclick="loadApplianceShare()">统计当天TOP 6</button>
+                            <span class="muted" id="applianceShareTip"></span>
+                        </div>
+                        <div id="applianceShareChart" class="chart"></div>
+                    </div>
+                    <div class="panel">
+                        <h2>需求响应仿真</h2>
+                        <div id="drContent" class="muted">计算中...</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module" id="module-effect">
+                <div class="section-title">响应效果评估</div>
+                <div class="grid three">
+                    <div class="metric-card">
+                        <div class="label">削峰完成率</div>
+                        <div class="value" id="peakCompletion">--%</div>
+                        <div class="sub">18:00-22:00</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">填谷完成率</div>
+                        <div class="value" id="valleyCompletion">--%</div>
+                        <div class="sub">12:00-14:00</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="label">用户补偿收益</div>
+                        <div class="value" id="responseProfit">--元</div>
+                        <div class="sub">削峰 + 填谷 + 可平移负荷</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="module" id="module-stats">
+                <div class="section-title">数据统计</div>
+                <div class="panel">
+                    <h2>building 统计表</h2>
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>用户</th>
+                            <th>平均功率(W)</th>
+                            <th>峰值功率(W)</th>
+                            <th>最低功率(W)</th>
+                            <th>15分钟点数</th>
+                            <th>时间范围</th>
+                        </tr>
+                        </thead>
+                        <tbody id="statsTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+</div>
+
+<script>
+    const API_BASE = window.location.origin + '/api';
+    const moduleNames = {
+        overview: '数据概览',
+        userLoad: '用户负荷分析',
+        forecast: '用电预测分析',
+        demand: '需求响应管理',
+        effect: '响应效果评估',
+        stats: '数据统计'
+    };
+    const colors = ['#38bdf8', '#22c55e', '#f97316', '#ef4444', '#a78bfa'];
+    let charts = {};
+    let buildingSeries = [];
+
+    async function fetchJson(url, options) {
+        const res = await fetch(url, options);
+        if (!res.ok) {
+            throw new Error(`${url} ${res.status}`);
+        }
+        return await res.json();
+    }
+
+    function deriveUserStatsFromBuildings(buildings) {
+        return buildings.map((item, index) => {
+            const values = (item.values || []).map(value => Number(value)).filter(value => Number.isFinite(value));
+            const avgKw = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 0;
+            const maxKw = values.length ? Math.max(...values) : 0;
+            const minKw = values.length ? Math.min(...values) : 0;
+            return {
+                building: item.name || `building${index + 1}`,
+                user: `user${String(index + 1).padStart(3, '0')}`,
+                avg_power_w: Math.round(avgKw * 1000 * 10) / 10,
+                max_power_w: Math.round(maxKw * 1000 * 10) / 10,
+                min_power_w: Math.round(minKw * 1000 * 10) / 10,
+                points: values.length,
+                start_time: item.times && item.times[0] ? item.times[0] : '--',
+                end_time: item.times && item.times.length ? item.times[item.times.length - 1] : '--'
+            };
+        });
+    }
+
+    function checkAdminAuth() {
+        if (sessionStorage.getItem('is_admin') !== 'true') {
+            window.location.href = '/';
+        }
+    }
+
+    function logout() {
+        sessionStorage.removeItem('is_admin');
+        window.location.href = '/';
+    }
+
+    function switchModule(name) {
+        document.querySelectorAll('.nav button').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.module === name);
+        });
+        document.querySelectorAll('.module').forEach(section => {
+            section.classList.toggle('active', section.id === `module-${name}`);
+        });
+        document.getElementById('moduleTitle').textContent = moduleNames[name];
+        setTimeout(resizeCharts, 30);
+    }
+
+    function resizeCharts() {
+        Object.values(charts).forEach(chart => chart && chart.resize());
+    }
+
+    async function loadOverview() {
+        let overview = null;
+        let stats = null;
+        try {
+            overview = await fetchJson(`${API_BASE}/admin/overview`);
+        } catch (error) {
+            console.warn('overview fallback', error);
+        }
+        try {
+            stats = await fetchJson(`${API_BASE}/admin/user_stats`);
+        } catch (error) {
+            console.warn('user stats fallback', error);
+        }
+        if (!stats || !stats.users || stats.users.length === 0) {
+            const compare = await fetchJson(`${API_BASE}/buildings/compare`);
+            const buildings = Object.values(compare.buildings || {});
+            const users = deriveUserStatsFromBuildings(buildings);
+            stats = {
+                users,
+                peak_rank: [...users].sort((a, b) => b.max_power_w - a.max_power_w)
+            };
+        }
+        if (!overview) {
+            const totalPoints = (stats.users || []).reduce((sum, item) => sum + (item.points || 0), 0);
+            overview = {
+                dataset: 'UK-DALE',
+                collection_time: '2012-2015',
+                user_count: 5,
+                meter_count: 111,
+                data_points_display: totalPoints ? `${totalPoints}点` : '--',
+                data_points_note: totalPoints ? '当前窗口统计，非HDF5全量' : '请确认统计接口',
+                start_time: stats.users && stats.users[0] ? stats.users[0].start_time : '--',
+                end_time: stats.users && stats.users[0] ? stats.users[0].end_time : '--'
+            };
+        }
+        const dataPointsText = overview.data_points_display
+            || (overview.data_points_wan !== undefined ? `${overview.data_points_wan}万条` : '--');
+        const dataPointsNote = overview.data_points_note || '原始采样记录';
+
+        document.getElementById('datasetName').textContent = overview.dataset || 'UK-DALE';
+        document.getElementById('collectionTime').textContent = overview.collection_time || '2012-2015';
+        document.getElementById('timeRange').textContent = `${overview.start_time || '--'} 至 ${overview.end_time || '--'}`;
+        document.getElementById('userCount').textContent = `${overview.user_count || 5}户`;
+        document.getElementById('meterCount').textContent = `${overview.meter_count || 111}个`;
+        document.getElementById('dataPoints').textContent = dataPointsText;
+        document.getElementById('dataPoints').nextElementSibling.textContent = dataPointsNote;
+
+        renderAvgPowerChart(stats.users || []);
+        renderPeakRank(stats.peak_rank || []);
+        renderStatsTable(stats.users || []);
+    }
+
+    async function loadBuildingCompare() {
+        const dateInput = document.getElementById('buildingLoadDate');
+        const tip = document.getElementById('buildingLoadTip');
+        const date = dateInput && dateInput.value ? dateInput.value : '2013-04-01';
+        if (tip) {
+            tip.textContent = `${date} 统计中...`;
+        }
+        let data;
+        try {
+            data = await fetchJson(`${API_BASE}/admin/building_load_by_date?date=${date}`);
+        } catch (error) {
+            console.error(error);
+            if (tip) {
+                tip.textContent = `${date} 统计失败，请换一个有数据的日期`;
+            }
+            buildingSeries = [];
+            renderLoadChart();
+            return;
+        }
+        buildingSeries = Object.values(data.buildings || {});
+        const visibleCount = buildingSeries.filter(item => item.values && item.values.length).length;
+        if (tip) {
+            tip.textContent = visibleCount
+                ? `${data.date} | building1-building5 meter1 | ${visibleCount} 户有数据`
+                : `${data.date} 当天无 meter1 数据`;
+        }
+        renderLoadChart();
+    }
+
+    async function loadForecast() {
+        const err = await fetchJson(`${API_BASE}/forecast/errors`);
+        document.getElementById('lrMae').textContent = err.lr_mae ?? '--';
+        document.getElementById('lrRmse').textContent = err.lr_rmse ?? '--';
+        document.getElementById('maMae').textContent = err.ma_mae ?? '--';
+        document.getElementById('maRmse').textContent = err.ma_rmse ?? '--';
+        document.getElementById('ensMae').textContent = err.ensemble_mae ?? '--';
+        document.getElementById('ensRmse').textContent = err.ensemble_rmse ?? '--';
+    }
+
+    async function loadDemandResponse() {
+        const dr = await fetchJson(`${API_BASE}/dr/simulate`, { method: 'POST' });
+        let schedule = null;
+        try {
+            schedule = await fetchJson(`${API_BASE}/dr/appliance_schedule`, { method: 'POST' });
+        } catch (error) {
+            console.warn('schedule unavailable', error);
+        }
+        const scheduleProfit = schedule ? Number(schedule.compensation || 0) : 0;
+        const totalProfit = Number(dr.peak_profit || 0) + Number(dr.valley_profit || 0) + scheduleProfit;
+
+        document.getElementById('drContent').innerHTML = `
+            <p>削峰任务：削减 ${dr.peak_reduction ?? '--'} kWh，完成率 ${dr.peak_completion ?? '--'}%，收益 ${dr.peak_profit ?? '--'} 元</p>
+            <p>填谷任务：增加 ${dr.valley_increase ?? '--'} kWh，完成率 ${dr.valley_completion ?? '--'}%，收益 ${dr.valley_profit ?? '--'} 元</p>
+            ${schedule ? `<p>可平移负荷：转移 ${schedule.shift_energy} kWh，削峰 ${schedule.peak_reduction} kWh，补偿 ${schedule.compensation} 元</p>` : ''}
+        `;
+        document.getElementById('peakCompletion').textContent = `${dr.peak_completion ?? '--'}%`;
+        document.getElementById('valleyCompletion').textContent = `${dr.valley_completion ?? '--'}%`;
+        document.getElementById('responseProfit').textContent = `${totalProfit.toFixed(2)}元`;
+    }
+
+    async function loadApplianceShare() {
+        const date = document.getElementById('applianceShareDate').value || '2014-05-20';
+        const dom = document.getElementById('applianceShareChart');
+        const tip = document.getElementById('applianceShareTip');
+        tip.textContent = `${date} 统计中...`;
+        let data;
+        try {
+            data = await fetchJson(`${API_BASE}/admin/appliance_share_by_date?date=${date}`);
+        } catch (error) {
+            console.error(error);
+            tip.textContent = `${date} 统计失败，请换一个有数据的日期`;
+            dom.innerHTML = '<p class="muted">未能读取当天分项负荷数据。</p>';
+            return;
+        }
+        tip.textContent = data.labels && data.labels.length
+            ? `${data.date} | 5户汇总 | TOP ${data.labels.length}`
+            : `${data.date} 当天无可统计子电表数据`;
+        if (!window.echarts) {
+            dom.innerHTML = (data.labels || []).map((label, index) => `<p class="muted">${label}: ${data.values[index] || 0} kWh</p>`).join('');
+            return;
+        }
+        charts.applianceShare = charts.applianceShare || echarts.init(dom);
+        charts.applianceShare.setOption({
+            color: colors,
+            tooltip: { trigger: 'item', formatter: p => `${p.name}<br>${p.value} kWh (${p.percent}%)` },
+            legend: { bottom: 0, textStyle: { color: '#cbd5e1' } },
+            series: [{
+                type: 'pie',
+                radius: ['42%', '68%'],
+                center: ['50%', '44%'],
+                label: { color: '#e2e8f0', formatter: '{b}\n{d}%' },
+                data: (data.labels || []).map((label, index) => ({ name: label, value: data.values[index] || 0 }))
+            }]
+        });
+    }
+
+    function renderAvgPowerChart(users) {
+        const dom = document.getElementById('avgPowerChart');
+        if (!users.length) {
+            dom.innerHTML = '<p class="muted">暂无用户负荷统计数据，请确认后端服务已加载 ukdale.h5。</p>';
+            return;
+        }
+        if (!window.echarts) {
+            const maxValue = Math.max(...users.map(item => item.avg_power_w), 1);
+            dom.innerHTML = users.map(item => `
+                <div style="display:grid;grid-template-columns:90px 1fr 80px;gap:10px;align-items:center;margin:12px 0;">
+                    <span>${item.building}</span>
+                    <div style="height:14px;background:#0f172a;border-radius:8px;overflow:hidden;">
+                        <div style="height:100%;width:${Math.max(4, item.avg_power_w / maxValue * 100)}%;background:#38bdf8;"></div>
+                    </div>
+                    <span>${item.avg_power_w} W</span>
+                </div>
+            `).join('');
+            return;
+        }
+        charts.avgPower = charts.avgPower || echarts.init(dom);
+        const maxValue = Math.max(...users.map(item => item.avg_power_w), 1);
+        charts.avgPower.setOption({
+            color: ['#38bdf8'],
+            tooltip: { trigger: 'axis', formatter: params => `${params[0].name}<br>平均用电量：${params[0].value} W` },
+            grid: { left: 72, right: 30, top: 20, bottom: 35 },
+            xAxis: {
+                type: 'value',
+                max: Math.ceil(maxValue * 1.2),
+                axisLabel: { color: '#cbd5e1' },
+                splitLine: { lineStyle: { color: '#334155' } }
+            },
+            yAxis: {
+                type: 'category',
+                data: users.map(item => item.building),
+                axisLabel: { color: '#cbd5e1' }
+            },
+            series: [{
+                type: 'bar',
+                data: users.map(item => item.avg_power_w),
+                barWidth: 18,
+                label: { show: true, position: 'right', color: '#f8fafc', formatter: '{c} W' }
+            }]
+        });
+    }
+
+    function renderPeakRank(rank) {
+        const list = document.getElementById('peakRankList');
+        list.innerHTML = rank.slice(0, 5).map((item, index) => `
+            <div class="rank-item">
+                <div class="rank-no">${index + 1}</div>
+                <div>
+                    <div class="rank-name">${item.building}</div>
+                    <div class="rank-meta">峰值 ${item.max_power_w} W，平均 ${item.avg_power_w} W</div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function renderLoadChart() {
+        const dom = document.getElementById('loadChart');
+        if (!buildingSeries.length) {
+            dom.innerHTML = '<p class="muted">暂无 building 负荷曲线数据。</p>';
+            return;
+        }
+        if (!window.echarts) {
+            dom.innerHTML = buildingSeries.map(item => {
+                const latest = item.values && item.values.length ? item.values[item.values.length - 1] : '--';
+                return `<p class="muted">${item.name}: 最新 ${latest} kW</p>`;
+            }).join('');
+            return;
+        }
+        charts.load = charts.load || echarts.init(dom);
+        const labelSource = buildingSeries.find(item => item.times && item.times.length) || buildingSeries[0];
+        const labels = labelSource && labelSource.times ? labelSource.times.map(t => t.substring(11, 16)) : [];
+        charts.load.setOption({
+            color: colors,
+            tooltip: { trigger: 'axis' },
+            legend: { top: 0, textStyle: { color: '#cbd5e1' } },
+            grid: { left: 60, right: 28, top: 45, bottom: 45 },
+            xAxis: {
+                type: 'category',
+                data: labels,
+                axisLabel: { color: '#cbd5e1', interval: 7 },
+                axisLine: { lineStyle: { color: '#475569' } }
+            },
+            yAxis: {
+                type: 'value',
+                name: 'kW',
+                nameTextStyle: { color: '#cbd5e1' },
+                axisLabel: { color: '#cbd5e1' },
+                splitLine: { lineStyle: { color: '#334155' } }
+            },
+            series: buildingSeries.map(item => ({
+                name: item.name,
+                type: 'line',
+                smooth: true,
+                symbol: 'none',
+                data: item.values
+            }))
+        });
+    }
+
+    function renderStatsTable(users) {
+        const tbody = document.getElementById('statsTable');
+        tbody.innerHTML = users.map(item => `
+            <tr>
+                <td>${item.building}</td>
+                <td>${item.avg_power_w}</td>
+                <td>${item.max_power_w}</td>
+                <td>${item.min_power_w}</td>
+                <td>${item.points}</td>
+                <td>${item.start_time} 至 ${item.end_time}</td>
+            </tr>
+        `).join('');
+    }
+
+    async function updateTime() {
+        try {
+            const res = await fetch(`${API_BASE}/dataset/time`);
+            const data = await res.json();
+            document.getElementById('currentTime').textContent = `数据时间：${data.current_time}`;
+        } catch {
+            document.getElementById('currentTime').textContent = new Date().toLocaleString();
+        }
+    }
+
+    async function init() {
+        checkAdminAuth();
+        document.getElementById('dashboard').style.display = 'grid';
+        const effectModule = document.getElementById('module-effect');
+        moduleNames.effect = '响应效果仿真评估';
+        const effectNav = document.querySelector('[data-module="effect"]');
+        if (effectNav) {
+            effectNav.textContent = '响应效果仿真评估';
+        }
+        if (effectModule) {
+            const effectTitle = effectModule.querySelector('.section-title');
+            if (effectTitle) {
+                effectTitle.textContent = '响应效果仿真评估';
+            }
+        }
+        if (effectModule && !document.getElementById('responseBasis')) {
+            effectModule.insertAdjacentHTML('beforeend', `
+                <div class="panel" style="margin-top:14px;">
+                    <h2>仿真评估依据</h2>
+                    <div id="responseBasis" class="muted">
+                        基于 ukdale.h5 的 building1 meter1 最近 96 个 15 分钟历史负荷点进行需求响应仿真；削峰时段 18:00-22:00，目标降低 15%；填谷时段 12:00-14:00，目标增加 10%。电量按 kWh = kW × 0.25h 计算。UK-DALE 不包含真实需求响应事件和补偿记录，本页展示理论仿真效果。
+                    </div>
+                </div>
+            `);
+        }
+        document.querySelectorAll('.nav button').forEach(btn => {
+            btn.addEventListener('click', () => switchModule(btn.dataset.module));
+        });
+        const tasks = [
+            loadOverview(),
+            loadBuildingCompare(),
+            loadForecast(),
+            loadDemandResponse(),
+            loadApplianceShare(),
+            updateTime()
+        ];
+        const results = await Promise.allSettled(tasks);
+        results.forEach((result, index) => {
+            if (result.status === 'rejected') {
+                console.warn('admin module load failed', index, result.reason);
+            }
+        });
+        setInterval(updateTime, 8000);
+        window.addEventListener('resize', resizeCharts);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+    window.logout = logout;
+</script>
+</body>
+</html>

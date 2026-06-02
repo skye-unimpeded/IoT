@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能电网需求响应管理系统 - 登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+        }
+        body {
+            background: #0b1021;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        .login-container {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            width: 400px;
+            text-align: center;
+            border: 1px solid #165DFF;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        }
+        h2 {
+            color: #165DFF;
+            margin-bottom: 25px;
+        }
+        .role-selector {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            color: #94a3b8;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: bold;
+        }
+        .role-btn.active {
+            background: #165DFF;
+            color: #fff;
+            border-color: #165DFF;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            background: #0f172a;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+        }
+        .input-group input:focus {
+            border-color: #165DFF;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #165DFF;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .login-btn:hover {
+            background: #0e4acf;
+        }
+        .demo-info {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #5f7f9e;
+            text-align: left;
+            background: #0f172a;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .demo-info p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2>⚡ 智能电网需求响应管理系统</h2>
+    <div class="role-selector">
+        <div id="roleAdmin" class="role-btn active" onclick="selectRole('admin')">👑 管理员</div>
+        <div id="roleUser" class="role-btn" onclick="selectRole('user')">👤 普通用户</div>
+    </div>
+    <div class="input-group">
+        <input type="text" id="username" placeholder="用户名">
+    </div>
+    <div class="input-group">
+        <input type="password" id="password" placeholder="密码">
+    </div>
+    <button class="login-btn" onclick="login()">登录系统</button>
+    <div class="demo-info">
+        <p><strong>演示账号：</strong></p>
+        <p>管理员：admin / 123456</p>
+        <p>普通用户：user001-user005 / 123456（分别对应 building1-building5）</p>
+    </div>
+</div>
+
+<script>
+    let currentRole = 'admin';
+
+    function selectRole(role) {
+        currentRole = role;
+        document.getElementById('roleAdmin').classList.toggle('active', role === 'admin');
+        document.getElementById('roleUser').classList.toggle('active', role === 'user');
+    }
+
+    async function login() {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        const role = currentRole;
+
+        let apiUrl = '';
+        if (role === 'admin') {
+            apiUrl = '/api/admin/login';
+        } else {
+            apiUrl = '/api/user/login';
+        }
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const data = await response.json();
+            if (data.success) {
+                // 登录成功，根据角色跳转
+                if (role === 'admin') {
+                    // 关键修复：设置管理员标识，供管理员端页面权限检查
+                    sessionStorage.setItem('is_admin', 'true');
+                    window.location.href = '/admin';
+                } else {
+                    sessionStorage.setItem('user_id', data.user_id);
+                    sessionStorage.setItem('user_name', data.name);
+                    window.location.href = '/user';
+                }
+            } else {
+                alert('登录失败：' + (data.message || '账号或密码错误'));
+            }
+        } catch (error) {
+            console.error('登录请求失败', error);
+            alert('后端服务连接失败，请确保服务已启动');
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+===== 房屋 1 =====
+电表编号: 2 → 电器: [Appliance(type='boiler', instance=1)]
+电表编号: 3 → 电器: [Appliance(type='solar thermal pumping station', instance=1)]
+电表编号: 4 → 电器: [Appliance(type='laptop computer', instance=1), Appliance(type='laptop computer', instance=3)]
+电表编号: 5 → 电器: [Appliance(type='washer dryer', instance=1)]
+电表编号: 6 → 电器: [Appliance(type='dish washer', instance=1)]
+电表编号: 7 → 电器: [Appliance(type='television', instance=1)]
+电表编号: 8 → 电器: [Appliance(type='light', instance=1), Appliance(type='light', instance=2)]
+电表编号: 9 → 电器: [Appliance(type='HTPC', instance=1)]
+电表编号: 10 → 电器: [Appliance(type='kettle', instance=1), Appliance(type='food processor', instance=1), Appliance(type='toasted sandwich maker', instance=1)]
+电表编号: 11 → 电器: [Appliance(type='toaster', instance=1), Appliance(type='kitchen aid', instance=1), Appliance(type='food processor', instance=2)]
+电表编号: 12 → 电器: [Appliance(type='fridge freezer', instance=1)]
+电表编号: 13 → 电器: [Appliance(type='microwave', instance=1)]
+电表编号: 14 → 电器: [Appliance(type='computer monitor', instance=1)]
+电表编号: 15 → 电器: [Appliance(type='audio system', instance=1)]
+电表编号: 16 → 电器: [Appliance(type='breadmaker', instance=1)]
+电表编号: 17 → 电器: [Appliance(type='audio amplifier', instance=1)]
+电表编号: 18 → 电器: [Appliance(type='broadband router', instance=1)]
+电表编号: 19 → 电器: [Appliance(type='light', instance=3)]
+电表编号: 20 → 电器: [Appliance(type='soldering iron', instance=1)]
+电表编号: 21 → 电器: [Appliance(type='ethernet switch', instance=1), Appliance(type='USB hub', instance=1)]
+电表编号: 22 → 电器: [Appliance(type='vacuum cleaner', instance=1)]
+电表编号: 23 → 电器: [Appliance(type='light', instance=4)]
+电表编号: 24 → 电器: [Appliance(type='light', instance=5)]
+电表编号: 25 → 电器: [Appliance(type='light', instance=16)]
+电表编号: 26 → 电器: [Appliance(type='light', instance=6)]
+电表编号: 27 → 电器: [Appliance(type='tablet computer charger', instance=1)]
+电表编号: 28 → 电器: [Appliance(type='active subwoofer', instance=1)]
+电表编号: 29 → 电器: [Appliance(type='light', instance=7)]
+电表编号: 30 → 电器: [Appliance(type='radio', instance=1)]
+电表编号: 31 → 电器: [Appliance(type='light', instance=8)]
+电表编号: 32 → 电器: [Appliance(type='wireless phone charger', instance=1), Appliance(type='audio system', instance=2)]
+电表编号: 33 → 电器: [Appliance(type='light', instance=9)]
+电表编号: 34 → 电器: [Appliance(type='mobile phone charger', instance=1)]
+电表编号: 35 → 电器: [Appliance(type='light', instance=10)]
+电表编号: 36 → 电器: [Appliance(type='coffee maker', instance=1)]
+电表编号: 37 → 电器: [Appliance(type='radio', instance=2)]
+电表编号: 38 → 电器: [Appliance(type='mobile phone charger', instance=2), Appliance(type='baby monitor', instance=2), Appliance(type='radio', instance=3)]
+电表编号: 39 → 电器: [Appliance(type='hair dryer', instance=1)]
+电表编号: 40 → 电器: [Appliance(type='hair straighteners', instance=1)]
+电表编号: 41 → 电器: [Appliance(type='clothes iron', instance=1)]
+电表编号: 42 → 电器: [Appliance(type='oven', instance=1)]
+电表编号: 43 → 电器: [Appliance(type='computer', instance=1), Appliance(type='external hard disk', instance=1)]
+电表编号: 44 → 电器: [Appliance(type='light', instance=11)]
+电表编号: 45 → 电器: [Appliance(type='light', instance=12)]
+电表编号: 46 → 电器: [Appliance(type='baby monitor', instance=1)]
+电表编号: 47 → 电器: [Appliance(type='charger', instance=1)]
+电表编号: 48 → 电器: [Appliance(type='light', instance=13)]
+电表编号: 49 → 电器: [Appliance(type='light', instance=14)]
+电表编号: 50 → 电器: [Appliance(type='light', instance=15)]
+电表编号: 51 → 电器: [Appliance(type='desktop computer', instance=1)]
+电表编号: 52 → 电器: [Appliance(type='fan', instance=1)]
+电表编号: 53 → 电器: [Appliance(type='printer', instance=1)]
+电表编号: 54 → 电器: [Appliance(type='immersion heater', instance=1), Appliance(type='water pump', instance=1), Appliance(type='security alarm', instance=1), Appliance(type='fan', instance=2), Appliance(type='drill', instance=1), Appliance(type='laptop computer', instance=2)]
+
+===== 房屋 2 =====
+电表编号: 2 → 电器: [Appliance(type='laptop computer', instance=1)]
+电表编号: 3 → 电器: [Appliance(type='computer monitor', instance=1)]
+电表编号: 4 → 电器: [Appliance(type='active speaker', instance=1)]
+电表编号: 5 → 电器: [Appliance(type='computer', instance=1)]
+电表编号: 6 → 电器: [Appliance(type='broadband router', instance=1)]
+电表编号: 7 → 电器: [Appliance(type='external hard disk', instance=1)]
+电表编号: 8 → 电器: [Appliance(type='kettle', instance=1)]
+电表编号: 9 → 电器: [Appliance(type='rice cooker', instance=1)]
+电表编号: 10 → 电器: [Appliance(type='running machine', instance=1)]
+电表编号: 11 → 电器: [Appliance(type='laptop computer', instance=2)]
+电表编号: 12 → 电器: [Appliance(type='washing machine', instance=1)]
+电表编号: 13 → 电器: [Appliance(type='dish washer', instance=1)]
+电表编号: 14 → 电器: [Appliance(type='fridge', instance=1)]
+电表编号: 15 → 电器: [Appliance(type='microwave', instance=1)]
+电表编号: 16 → 电器: [Appliance(type='toaster', instance=1)]
+电表编号: 17 → 电器: [Appliance(type='games console', instance=1)]
+电表编号: 18 → 电器: [Appliance(type='modem', instance=1)]
+电表编号: 19 → 电器: [Appliance(type='cooker', instance=1)]
+电表编号: 20 → 电器: []
+
+===== 房屋 3 =====
+电表编号: 1 → 电器: []
+电表编号: 2 → 电器: [Appliance(type='kettle', instance=1)]
+电表编号: 3 → 电器: [Appliance(type='electric space heater', instance=1)]
+电表编号: 4 → 电器: [Appliance(type='laptop computer', instance=1)]
+电表编号: 5 → 电器: [Appliance(type='projector', instance=1)]
+
+===== 房屋 4 =====
+电表编号: 1 → 电器: []
+电表编号: 2 → 电器: [Appliance(type='television', instance=1), Appliance(type='DVD player', instance=1), Appliance(type='set top box', instance=1), Appliance(type='light', instance=1)]
+电表编号: 3 → 电器: [Appliance(type='kettle', instance=1), Appliance(type='radio', instance=1)]
+电表编号: 4 → 电器: [Appliance(type='boiler', instance=1)]
+电表编号: 5 → 电器: [Appliance(type='freezer', instance=1)]
+电表编号: 6 → 电器: [Appliance(type='washing machine', instance=1), Appliance(type='microwave', instance=1), Appliance(type='breadmaker', instance=1)]
+
+===== 房屋 5 =====
+电表编号: 2 → 电器: [Appliance(type='active speaker', instance=1)]
+电表编号: 3 → 电器: [Appliance(type='desktop computer', instance=1)]
+电表编号: 4 → 电器: [Appliance(type='hair dryer', instance=1)]
+电表编号: 5 → 电器: [Appliance(type='television', instance=1)]
+电表编号: 6 → 电器: [Appliance(type='computer monitor', instance=1)]
+电表编号: 7 → 电器: [Appliance(type='running machine', instance=1)]
+电表编号: 8 → 电器: [Appliance(type='network attached storage', instance=1)]
+电表编号: 9 → 电器: [Appliance(type='server computer', instance=1)]
+电表编号: 10 → 电器: [Appliance(type='computer monitor', instance=2)]
+电表编号: 11 → 电器: [Appliance(type='games console', instance=1)]
+电表编号: 12 → 电器: [Appliance(type='clothes iron', instance=1)]
+电表编号: 13 → 电器: [Appliance(type='coffee maker', instance=1)]
+电表编号: 14 → 电器: [Appliance(type='desktop computer', instance=2)]
+电表编号: 15 → 电器: [Appliance(type='toaster', instance=1)]
+电表编号: 16 → 电器: [Appliance(type='audio amplifier', instance=1)]
+电表编号: 17 → 电器: [Appliance(type='set top box', instance=1)]
+电表编号: 18 → 电器: [Appliance(type='kettle', instance=1)]
+电表编号: 19 → 电器: [Appliance(type='fridge freezer', instance=1)]
+电表编号: 20 → 电器: [Appliance(type='electric oven', instance=1)]
+电表编号: 21 → 电器: [Appliance(type='electric stove', instance=1)]
+电表编号: 22 → 电器: [Appliance(type='dish washer', instance=1)]
+电表编号: 23 → 电器: [Appliance(type='microwave', instance=1)]
+电表编号: 24 → 电器: [Appliance(type='washer dryer', instance=1)]
+电表编号: 25 → 电器: [Appliance(type='vacuum cleaner', instance=1)]
+电表编号: 26 → 电器: []
+UK-DALE 数据集 1~5 号房屋 电表 - 电器中文对照表
+房屋 1
+电表 2 → 热水器
+电表 3 → 太阳能热力泵站
+电表 4 → 笔记本电脑（两台）
+电表 5 → 洗烘一体机
+电表 6 → 洗碗机
+电表 7 → 电视机
+电表 8 → 照明灯（2 盏）
+电表 9 → 家庭影院电脑 (HTPC)
+电表 10 → 电水壶、食物料理机、三明治烤机
+电表 11 → 烤面包机、料理机、食物料理机 2
+电表 12 → 冷藏冷冻冰箱
+电表 13 → 微波炉
+电表 14 → 电脑显示器
+电表 15 → 音响系统
+电表 16 → 面包机
+电表 17 → 音频功放
+电表 18 → 宽带路由器
+电表 19 → 照明灯 3
+电表 20 → 电烙铁
+电表 21 → 以太网交换机、USB 集线器
+电表 22 → 吸尘器
+电表 23 → 照明灯 4
+电表 24 → 照明灯 5
+电表 25 → 照明灯 16
+电表 26 → 照明灯 6
+电表 27 → 平板充电器
+电表 28 → 有源低音炮
+电表 29 → 照明灯 7
+电表 30 → 收音机 1
+电表 31 → 照明灯 8
+电表 32 → 无线座机充电器、音响系统 2
+电表 33 → 照明灯 9
+电表 34 → 手机充电器 1
+电表 35 → 照明灯 10
+电表 36 → 咖啡机
+电表 37 → 收音机 2
+电表 38 → 手机充电器 2、婴儿监护器 2、收音机 3
+电表 39 → 吹风机
+电表 40 → 直发器
+电表 41 → 电熨斗
+电表 42 → 烤箱
+电表 43 → 台式电脑、移动硬盘
+电表 44 → 照明灯 11
+电表 45 → 照明灯 12
+电表 46 → 婴儿监护器 1
+电表 47 → 通用充电器
+电表 48 → 照明灯 13
+电表 49 → 照明灯 14
+电表 50 → 照明灯 15
+电表 51 → 台式电脑
+电表 52 → 风扇 1
+电表 53 → 打印机
+电表 54 → 浸入式加热器、水泵、安防报警器、风扇 2、电钻、笔记本电脑 2
+房屋 2
+电表 2 → 笔记本电脑 1
+电表 3 → 电脑显示器
+电表 4 → 有源音箱
+电表 5 → 台式电脑
+电表 6 → 宽带路由器
+电表 7 → 移动硬盘
+电表 8 → 电水壶
+电表 9 → 电饭煲
+电表 10 → 跑步机
+电表 11 → 笔记本电脑 2
+电表 12 → 洗衣机
+电表 13 → 洗碗机
+电表 14 → 单门冰箱
+电表 15 → 微波炉
+电表 16 → 烤面包机
+电表 17 → 游戏主机
+电表 18 → 调制解调器
+电表 19 → 炉灶
+电表 20 → 无对应电器
+房屋 3
+电表 1 → 无对应电器
+电表 2 → 电水壶
+电表 3 → 电暖器
+电表 4 → 笔记本电脑
+电表 5 → 投影仪
+房屋 4
+电表 1 → 无对应电器
+电表 2 → 电视机、DVD 播放器、机顶盒、照明灯 1
+电表 3 → 电水壶、收音机 1
+电表 4 → 热水器
+电表 5 → 立式冰柜
+电表 6 → 洗衣机、微波炉、面包机
+房屋 5
+电表 2 → 有源音箱
+电表 3 → 台式电脑 1
+电表 4 → 吹风机
+电表 5 → 电视机
+电表 6 → 电脑显示器 1
+电表 7 → 跑步机
+电表 8 → 网络存储服务器 (NAS)
+电表 9 → 服务器电脑
+电表 10 → 电脑显示器 2
+电表 11 → 游戏主机
+电表 12 → 电熨斗
+电表 13 → 咖啡机
+电表 14 → 台式电脑 2
+电表 15 → 烤面包机
+电表 16 → 音频功放
+电表 17 → 机顶盒
+电表 18 → 电水壶
+电表 19 → 冷藏冷冻冰箱
+电表 20 → 电烤箱
+电表 21 → 电灶台
+电表 22 → 洗碗机
+电表 23 → 微波炉
+电表 24 → 洗烘一体机
+电表 25 → 吸尘器
+电表 26 → 无对应电器
